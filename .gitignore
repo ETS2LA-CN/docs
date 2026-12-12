@@ -26,4 +26,5 @@ yarn-error.log*
 next-env.d.ts
 # local artifacts
 /*.png
-/cli.json
+
+/.shots/

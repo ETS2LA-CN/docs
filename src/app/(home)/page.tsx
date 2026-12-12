@@ -68,6 +68,24 @@ export default function HomePage() {
             快速开始
           </a>
           <a
+            href={`${docsRoute}/author`}
+            className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+          >
+            作者
+          </a>
+          <a
+            href={`${docsRoute}/about`}
+            className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+          >
+            关于
+          </a>
+          <a
+            href={`${docsRoute}/updates`}
+            className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+          >
+            更新&新闻
+          </a>
+          <a
             href={upstreamConfig.github}
             target="_blank"
             rel="noreferrer"
