@@ -30,7 +30,7 @@ description: 详细介绍每个插件的作用
 | Discord Rich Presence |          在Discord上显示ETS2LA状态           |    ✔     |            Discord上不显示ETS2LA状态             |          需网络支持           |
 |          HUD          | 在游戏上层显示信息添加覆层，为其余插件做基础 |    ✔     |   无法在游戏上层显示没有覆层，无法显示多余信息   | AR插件为基础HUD之类的插件失效 |
 |          AR           |          添加覆层，为其余插件做基础          |    ✔     |            没有覆层，无法显示多余信息            |       HUD之类的插件失效       |
-<Callout type="warn" title="警告">
+::: warn[警告]
 `Discord Rich Presence` 插件仅支持Discord客户端在打开的情况下显示，网页不支持
-</Callout>
+:::
 

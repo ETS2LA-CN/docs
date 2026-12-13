@@ -3,11 +3,11 @@ title: 性能开销
 description: ETS2LA运行时的性能开销
 ---
 
-<Callout type="info" title="提示">
+::: info[提示]
 以下测试数据使用的是 v2026.9.5092 版本的软件测得
 
 内存使用查看软件为：[VMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/vmmap)
-</Callout>
+:::
 
 ## 原版游戏（无任何mod）
 

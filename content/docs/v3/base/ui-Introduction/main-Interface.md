@@ -22,20 +22,20 @@ description: 对主界面中各部分内容进行介绍
 插件管理页面中会显示所有**已安装**的插件，可以单独启用，也可以使用一键命令全部启用  
 点击红色方框会在资源管理器中打开插件文件夹，点击黄色方框会重新刷新所有已安装的插件
 ![](https://tuchuang.ets2la.cn/csharp/20261018063740269.png)
-<Callout type="warn" title="注意">
+::: warn[注意]
 软件更新会删除本地插件文件夹中的所有文件，需要在插件库中重新安装
-</Callout>
+:::
 
 ## 插件库
 
 插件库是安装插件的地方，你可以在这里看见很多插件，这里有ETS2LA开发组编写的插件，也有许多第三方开发者编写的插件，请注意区分；找到对应的插件点击安装即可，插件安装完成之后会要求重启软件，按照要求重启即可。
 ![](https://tc.ets2la.cn/csharp/20260927092742275.png)
-<Callout type="warn" title="注意">
+::: warn[注意]
 如果你的插件库是空的，请确保你是从官方地址下载的软件安装包，因为这关系到软件在后端使用什么插件源；  
 安装包与插件源对应关系：  
 GitHub/sourceforge ——> 官方地址（使用 cloudflare 进行分发）  
 CNB/国内镜像站 ——> 国内镜像地址（使用华为云CDN进行分发）
-</Callout>
+:::
 
 ## 维基/常见问题
 
@@ -80,7 +80,7 @@ CNB/国内镜像站 ——> 国内镜像地址（使用华为云CDN进行分发�
 ![](https://tuchuang.ets2la.cn/csharp/20261018065541873.png)
 最后在登录的情况下你看到的页面应该是这样的，并且主界面的左下角应该也变成了你的用户名
 ![](https://tuchuang.ets2la.cn/csharp/20261018065621427.png)
-<Callout type="info" title="提示">
+::: info[提示]
 安卓（Android）手机上的2FA软件有以下几种:
 
 1. [Aegis Authenticator](https://github.com/beemdevelopment/Aegis) 开源
@@ -94,9 +94,8 @@ CNB/国内镜像站 ——> 国内镜像地址（使用华为云CDN进行分发�
 鸿蒙（HarmonyOS NEXT）
 
 1. [OpenAuthenticator/开源验证器](https://appgallery.huawei.com/app/detail?id=com.example.tool_2fa&channelId=SHARE&source=appshare) 应用商店
-</Callout>
+:::
 
-<Callout type="info" title="提示">
+::: info[提示]
 根据最新的 服务隐私政策 ，未满 **十四** 周岁用户不要使用 **账户** 功能
-
-</Callout>
+:::
