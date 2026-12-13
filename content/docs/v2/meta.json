@@ -1,0 +1,7 @@
+{
+  "root": "version",
+  "title": "v2",
+  "description": "ETS2LA v2 文档（已停止维护）",
+  "pages": ["index", "base", "advanced", "bug"],
+  "defaultOpen": true
+}

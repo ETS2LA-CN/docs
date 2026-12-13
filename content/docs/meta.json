@@ -1,4 +1,4 @@
 {
-  "pages": ["index", "about", "author", "sponsored", "service-privacy", "---更新&新闻---", "updates", "...updates"],
+  "pages": ["index", "sponsored", "v2", "v3"],
   "defaultOpen": true
 }

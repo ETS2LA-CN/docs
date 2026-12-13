@@ -1,0 +1,7 @@
+{
+  "root": "version",
+  "title": "v3",
+  "description": "ETS2LA v3 文档（当前版本）",
+  "pages": ["index", "base", "bug", "performance-overhead"],
+  "defaultOpen": true
+}

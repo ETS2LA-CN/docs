@@ -1,0 +1,20 @@
+/** 赞助名单数据：文档页 /docs/sponsored 与侧边栏 Sponsors 滚动条共用 */
+export const SPONSORS = [
+  { name: 'BGYdook', amount: 650 },
+  { name: '从头开始', amount: 145 },
+  { name: '坐标福建的小伙伴', amount: 100 },
+  { name: 'Nekoship', amount: 50 },
+  { name: '苏某酥', amount: 45 },
+  { name: '梨花香哪有**香', amount: 45 },
+  { name: '是真真呀', amount: 20 },
+  { name: '淺藍ツ', amount: 20 },
+  { name: '杂粮', amount: 20 },
+  { name: '小温', amount: 10 },
+  { name: '只有你陪我', amount: 10 },
+  { name: 'Say Hi', amount: 10 },
+  { name: 'al', amount: 10 },
+  { name: 'L', amount: 10 },
+  { name: 'Srlily', amount: 9.9 },
+  { name: '凡尘', amount: 9.9 },
+  { name: '墨尘', amount: 9.9 },
+] as const;

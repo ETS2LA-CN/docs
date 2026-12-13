@@ -1,5 +1,66 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { LayoutTab } from 'fumadocs-ui/layouts/shared';
+import { getLayoutTabs } from 'fumadocs-ui/layouts/shared';
+import { BookOpen, History, Info, Newspaper, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { appName, docsRoute, gitConfig, upstreamConfig } from './shared';
+import { source } from './source';
+
+/** DocsLayout 共享配置：页面树 + 分区下拉 + 版本下拉（v2/v3 根目录） */
+export function docsLayout() {
+  const tree = source.getPageTree();
+  return {
+    tree,
+    tabs: [...docTabs(), ...versionTabs(tree)],
+    ...baseOptions(),
+  };
+}
+
+/** 由页面树生成的 v2/v3 版本入口，补上图标并统一标题格式 */
+function versionTabs(tree: ReturnType<typeof source.getPageTree>): LayoutTab[] {
+  return getLayoutTabs(tree, {
+    transform: (tab) => ({
+      ...tab,
+      title: `${tab.title} 文档`,
+      icon: tab.title === 'v2' ? <History className="size-4" /> : <Sparkles className="size-4" />,
+    }),
+  });
+}
+
+/** docs 布局左上角的分区下拉选项，独立页面（/updates 等）复用同一份 */
+export function docTabs(): LayoutTab[] {
+  return [
+    {
+      title: '文档',
+      description: '使用指南与说明文档',
+      url: docsRoute,
+      icon: <BookOpen className="size-4" />,
+    },
+    {
+      title: '更新&新闻',
+      description: '开发日志与更新公告',
+      url: '/updates',
+      icon: <Newspaper className="size-4" />,
+    },
+    {
+      title: '作者',
+      description: '开发者信息与贡献者名单',
+      url: '/authors',
+      icon: <Users className="size-4" />,
+    },
+    {
+      title: '关于',
+      description: 'ETS2LA 是什么、我们的使命与团队',
+      url: '/about',
+      icon: <Info className="size-4" />,
+    },
+    {
+      title: '服务隐私政策',
+      description: 'ets2la.cn 中文镜像站隐私政策',
+      url: '/privacy',
+      icon: <ShieldCheck className="size-4" />,
+    },
+  ];
+}
 
 /**
  * 导航项与原站 docs.ets2la.cn 对齐：
@@ -7,11 +68,16 @@ import { appName, docsRoute, gitConfig, upstreamConfig } from './shared';
  * + 图标链接：GitHub 上游仓库、Discord、KOOK
  */
 export function baseOptions(): BaseLayoutProps {
-  const docLink = (text: string, url: string) => ({
+  const docLink = (
+    text: string,
+    url: string,
+    on?: 'nav' | 'menu' | 'all',
+  ) => ({
     type: 'main' as const,
     text,
     url,
     active: 'nested-url' as const,
+    ...(on ? { on } : {}),
   });
 
   return {
@@ -21,12 +87,13 @@ export function baseOptions(): BaseLayoutProps {
       url: '/',
     },
     links: [
-      docLink('文档', docsRoute),
-      docLink('更新&新闻', '/docs/updates'),
-      docLink('作者', '/docs/author'),
-      docLink('关于', '/docs/about'),
-      docLink('赞助名单', '/docs/sponsored'),
-      docLink('服务隐私政策', '/docs/service-privacy'),
+      // 与左侧分区下拉框重复的项只在顶部导航显示，不进侧边栏
+      docLink('文档', docsRoute, 'nav'),
+      docLink('更新&新闻', '/updates', 'nav'),
+      docLink('作者', '/authors', 'nav'),
+      docLink('关于', '/about', 'nav'),
+      docLink('赞助名单', '/docs/sponsored', 'nav'),
+      docLink('服务隐私政策', '/privacy', 'nav'),
       {
         type: 'icon',
         label: '上游仓库 GitHub',

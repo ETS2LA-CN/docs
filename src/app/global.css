@@ -1,12 +1,62 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/black.css';
 @import 'fumadocs-ui/css/preset.css';
+@import '@callmebill/lxgw-wenkai-web/lxgwwenkaimono-regular/result.css';
+@import '@callmebill/lxgw-wenkai-web/lxgwwenkaimono-medium/result.css';
+
+@theme {
+  --font-sans: 'LXGW WenKai Mono', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'LXGW WenKai Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
 html {
   scrollbar-gutter: stable;
 }
 
+/* 文档布局占满视口宽度：左右侧栏贴边，正文区域更宽 */
+#nd-docs-layout {
+  --fd-layout-width: 100%;
+}
+
+/* 侧边栏分区/版本下拉：触发按钮更圆润、带轻微投影 */
+#nd-sidebar [aria-haspopup="dialog"],
+#nd-sidebar-mobile [aria-haspopup="dialog"] {
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* 侧边栏 Sponsors 滚动横条：内容渲染两份，位移 -50% 实现无缝循环 */
+@keyframes fd-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.fd-marquee:hover .fd-marquee-track {
+  animation-play-state: paused;
+}
+
+.fd-marquee-track {
+  animation: fd-marquee-scroll 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-marquee-track {
+    animation: none;
+  }
+}
+
+/* 移动端侧边栏抽屉改为从左侧滑入，与桌面端侧边栏位置一致 */
+#nd-sidebar-mobile {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+  --fd-sidebar-drawer-offset: -100%;
 }

@@ -10,6 +10,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@callmebill/lxgw-wenkai-web": "^1.530.0",
     "cn": "^0.5.2",
     "fumadocs-core": "16.18.3",
     "fumadocs-mdx": "15.5.3",
@@ -33,5 +34,8 @@
     "serve": "^14.2.7",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "overrides": {
+    "next-themes": "npm:@teispace/next-themes@3.1.1"
   }
 }
