@@ -8,6 +8,7 @@ import {
   Languages,
   ExternalLink,
   Server,
+  Zap,
 } from 'lucide-react';
 import { GitHubLogo } from '@/components/icons';
 import { docsRoute, upstreamConfig } from '@/lib/shared';
@@ -15,100 +16,126 @@ import { docsRoute, upstreamConfig } from '@/lib/shared';
 const features = [
   {
     icon: Radar,
-    title: '游戏数据的全面访问',
+    title: '游戏数据全面访问',
     description:
-      '与许多其他应用程序一样，我们使用 ETS2 目录中的遥测服务器从游戏中获取实时数据。然而，与其他公司不同的是，我们还可以访问游戏的道路和预制网络来构建真正的全自动驾驶体验，而无需计算昂贵的视觉模型。您现在可以获得那些完美的电影镜头，而无需跳入多人游戏！',
+      '使用 ETS2 遥测服务器获取实时数据，还可访问游戏道路和预制网络来构建真正的全自动驾驶体验，无需计算昂贵的视觉模型。',
   },
   {
     icon: Route,
     title: '无缝导航',
     description:
-      '我们可以直接访问游戏内的导航路线。ETS2LA 将带您到达目的地，无论目的地在何处。只要提取了所述模组或模组组合的道路数据，这适用于任何地图模组。',
+      '直接访问游戏内导航路线，无论目的地在何处都能带您到达。适用于任何提取了道路数据的地图模组。',
   },
   {
     icon: Palette,
-    title: '美观且现代的用户界面',
+    title: '现代用户界面',
     description:
-      '我们使用 NextJS 和 shadcn 制作了一个易于使用且美观的界面，其灵感来自现实世界的自动驾驶解决方案。',
+      '使用 NextJS 和 shadcn 构建的直观界面，灵感来自现实世界的自动驾驶解决方案。',
   },
   {
     icon: Languages,
     title: '多语言支持',
     description:
-      '我们提供易于使用的翻译框架，将 ETS2LA 翻译成任何语言。任何人都可以做到这一点，翻译状态完全由社区努力驱动！',
+      '提供易于使用的翻译框架，任何人都可以将 ETS2LA 翻译成任何语言，翻译状态完全由社区驱动。',
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-16 pb-16">
+    <div className="flex flex-col gap-20 pb-20">
       {/* Hero */}
-      <section className="flex flex-col items-center gap-6 text-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/ets2la.svg"
-          alt="ETS2LA 图标"
-          className="size-20 shrink-0"
-          width={80}
-          height={80}
-        />
-        <div className="space-y-3">
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+      <section className="relative flex flex-col items-center gap-8 text-center">
+        {/* 背景渐变装饰 */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute left-1/2 top-0 size-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fd-primary/5 blur-3xl" />
+        </div>
+
+        {/* Logo */}
+        <div className="relative">
+          <div className="absolute inset-0 -z-10 animate-pulse rounded-full bg-fd-primary/10 blur-2xl" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/ets2la.svg"
+            alt="ETS2LA"
+            className="size-24 shrink-0 drop-shadow-lg"
+            width={96}
+            height={96}
+          />
+        </div>
+
+        {/* 标题区 */}
+        <div className="space-y-4">
+          <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
             ETS2LA 中文维基
           </h1>
-          <p className="text-lg text-fd-muted-foreground">
+          <p className="mx-auto max-w-2xl text-lg text-fd-muted-foreground md:text-xl">
             适用于欧卡2/美卡的辅助驾驶程序/插件
           </p>
         </div>
+
+        {/* 主要操作按钮 */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={docsRoute}
-            className="inline-flex h-10 items-center justify-center rounded-md bg-fd-primary px-5 text-sm font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/90"
+            className="group inline-flex h-12 items-center gap-2 rounded-full bg-fd-primary px-8 text-base font-medium text-fd-primary-foreground shadow-lg shadow-fd-primary/25 transition-all hover:scale-105 hover:shadow-xl hover:shadow-fd-primary/30"
           >
+            <Zap className="size-4" />
             快速开始
           </a>
           <a
+            href={`${docsRoute}/about`}
+            className="inline-flex h-12 items-center rounded-full border-2 border-fd-border bg-fd-background/50 px-8 text-base font-medium backdrop-blur-sm transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+          >
+            了解更多
+          </a>
+        </div>
+
+        {/* 次要链接 */}
+        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-fd-muted-foreground">
+          <a
+            href={`${docsRoute}/updates`}
+            className="transition-colors hover:text-fd-foreground"
+          >
+            更新日志
+          </a>
+          <span className="text-fd-border">·</span>
+          <a
             href={`${docsRoute}/author`}
-            className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+            className="transition-colors hover:text-fd-foreground"
           >
             作者
           </a>
-          <a
-            href={`${docsRoute}/about`}
-            className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
-          >
-            关于
-          </a>
-          <a
-            href={`${docsRoute}/updates`}
-            className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
-          >
-            更新&新闻
-          </a>
+          <span className="text-fd-border">·</span>
           <a
             href={upstreamConfig.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-fd-foreground"
           >
             <GitHubLogo className="size-4" />
-            GitHub 仓库
+            GitHub
           </a>
+          <span className="text-fd-border">·</span>
           <a
             href={upstreamConfig.mirror}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-fd-foreground"
           >
-            <ExternalLink className="size-4" />
-            国内镜像仓库
+            <ExternalLink className="size-3.5" />
+            国内镜像
           </a>
         </div>
       </section>
 
       {/* Features */}
-      <section className="mx-auto w-full max-w-4xl space-y-6">
-        <h2 className="text-xl font-semibold">主要特性</h2>
+      <section className="mx-auto w-full max-w-5xl space-y-8">
+        <div className="space-y-2 text-center">
+          <h2 className="text-3xl font-bold tracking-tight">主要特性</h2>
+          <p className="text-fd-muted-foreground">
+            为什么选择 ETS2LA?
+          </p>
+        </div>
         <Cards>
           {features.map(({ icon: Icon, title, description }) => (
             <Card key={title} title={title} description={description} icon={<Icon className="size-5" />} />
@@ -117,16 +144,24 @@ export default function HomePage() {
       </section>
 
       {/* 声明 */}
-      <section className="mx-auto w-full max-w-4xl space-y-6">
-        <h2 className="text-xl font-semibold">声明</h2>
-        <Callout title="使用前请阅读" type="warn">
+      <section className="mx-auto w-full max-w-5xl space-y-6">
+        <div className="space-y-2 text-center">
+          <h2 className="text-2xl font-bold tracking-tight">使用须知</h2>
+          <p className="text-fd-muted-foreground">开始使用前请阅读以下声明</p>
+        </div>
+        <Callout title="重要" type="warn">
           <AccordionGroup />
         </Callout>
       </section>
 
       {/* 第三方服务 */}
-      <section className="mx-auto w-full max-w-4xl space-y-6">
-        <h2 className="text-xl font-semibold">第三方服务</h2>
+      <section className="mx-auto w-full max-w-5xl space-y-6">
+        <div className="space-y-2 text-center">
+          <h2 className="text-2xl font-bold tracking-tight">第三方服务</h2>
+          <p className="text-fd-muted-foreground">
+            由社区维护的周边项目和工具
+          </p>
+        </div>
         <Callout type="info">
           所有人在未取得 ETS2LA 国内镜像站运营者{' '}
           <strong>晚安</strong>（邮箱：support@ets2la.cn）同意的情况下，均不得将任何关于

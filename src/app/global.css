@@ -60,3 +60,4 @@ html > body[data-scroll-locked] {
   inset-inline-start: 0;
   --fd-sidebar-drawer-offset: -100%;
 }
+@import 'fumadocs-ui/css/neutral.css';

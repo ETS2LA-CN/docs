@@ -54,7 +54,7 @@ npx parser -g "/mnt/c/Program Files (x86)/Steam/steamapps/common/Euro Truck Simu
 ```
 以相同的方式运行图形命令，只需记住将 `-m` 参数更改为基础游戏，即 `usa` 或 `europe` 。
 ## 5. 测试数据、创建配置并发布
-::: info[笔记]
+:::info[笔记]
 这部分工作量很大，如果您不知道/不想自己完成，您可以将数据发送到 Discord 上的开发者，他们会为您处理上传事宜。
 
 建议您尽量学习一下，因为开发人员时间有限，数据导入可能需要一些时间👍
